@@ -36,7 +36,7 @@ It never fetches or returns the pages or text of transmission-service or in-libr
 Requires Python 3.10+ and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone <this repository> ndl-mcp
+git clone https://github.com/youichi-uda/ndl-mcp.git
 cd ndl-mcp
 uv sync
 ```
