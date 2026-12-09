@@ -1,0 +1,30 @@
+{
+  "tool": "fulltext_search",
+  "arguments": {
+    "keyword": "ペンギン",
+    "pid": "987190",
+    "limit": 3
+  },
+  "result": {
+    "keyword": "ペンギン",
+    "scope": "NDL Lab full-text index: public-domain books (~280,000) and classical works (~80,000) only. Transmission-service and in-library items are not in this index.",
+    "attribution": {
+      "ja": "このサービスは、国立国会図書館サーチのAPIを用いています。",
+      "en": "This service uses the NDL Search API (国立国会図書館サーチ), National Diet Library, Japan.",
+      "full_text": "Full text: NDL Lab 次世代デジタルライブラリー (experimental), Public Domain Mark. OCR may contain errors; check the page image."
+    },
+    "tip": "OCR of pre-war books uses old character forms (e.g. 蠶 for 蚕, 國 for 国). Try both.",
+    "pid": "987190",
+    "viewer": "https://dl.ndl.go.jp/pid/987190",
+    "doi": "https://doi.org/10.11501/987190",
+    "info_uri": "info:ndljp/pid/987190",
+    "total": 1,
+    "pages": [
+      {
+        "frame": 6,
+        "snippet": "一四卷第鸚鵡と【ペンギン】と鷹第",
+        "link": "https://dl.ndl.go.jp/pid/987190/1/6"
+      }
+    ]
+  }
+}

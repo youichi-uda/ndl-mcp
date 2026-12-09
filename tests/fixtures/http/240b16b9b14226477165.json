@@ -1,0 +1,6 @@
+{
+ "url": "https://dl.ndl.go.jp/api/iiif/14324286/manifest.json",
+ "status": 404,
+ "content_type": "application/json; charset=utf-8",
+ "text": "{\"itemId\": \"info:ndljp/pid/14324286\", \"checkResult\": \"NG\"}"
+}

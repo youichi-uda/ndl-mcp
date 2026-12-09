@@ -1,0 +1,18 @@
+{
+  "tool": "cite",
+  "arguments": {
+    "identifier": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002596122",
+    "style": "sist02",
+    "lang": "ja",
+    "accessed": "2026-12-09"
+  },
+  "result": {
+    "citation": "市古夏生, 鈴木健一 編. 江戸切絵図集. 筑摩書房, 1997.4, 407p, (ちくま学芸文庫. 新訂江戸名所図会 ; 別巻1). ISBN 4-480-08337-5. 国立国会図書館デジタルコレクション, https://dl.ndl.go.jp/pid/14324286, (参照 2026-12-09).",
+    "style": "sist02",
+    "lang": "ja",
+    "attribution": {
+      "ja": "このサービスは、国立国会図書館サーチのAPIを用いています。",
+      "en": "This service uses the NDL Search API (国立国会図書館サーチ), National Diet Library, Japan."
+    }
+  }
+}

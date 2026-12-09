@@ -1,0 +1,106 @@
+{
+  "tool": "search",
+  "arguments": {
+    "title": "村誌",
+    "era": "showa_prewar",
+    "availability": "transmission",
+    "limit": 3
+  },
+  "result": {
+    "query": "title=\"村誌\" AND from=\"1926\" AND until=\"1945\" AND dpid=ARsoshin",
+    "total": 73,
+    "returned": 3,
+    "start": 1,
+    "next_start": 4,
+    "records": [
+      {
+        "title": "愛知県西春日井郡北里村誌",
+        "creators": [
+          "北里村 (愛知県)"
+        ],
+        "date": "昭11",
+        "year": "1936",
+        "publisher": "北里村三十周年記念会",
+        "material_types": [
+          "図書"
+        ],
+        "availability": "transmission",
+        "availability_label": "Transmission service only (registered individuals in Japan, or participating libraries)",
+        "ndlsearch_url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000000705030",
+        "itemno": "R100000002-I000000705030",
+        "digital": [
+          {
+            "pid": "1223092",
+            "viewer": "https://dl.ndl.go.jp/pid/1223092",
+            "doi": "https://doi.org/10.11501/1223092",
+            "info_uri": "info:ndljp/pid/1223092"
+          }
+        ],
+        "identifiers": {
+          "ndl_bib_id": "000000705030",
+          "jpno": "46044364"
+        }
+      },
+      {
+        "title": "青谷村誌",
+        "creators": [
+          "小田, 定成"
+        ],
+        "date": "昭和16",
+        "year": "1941",
+        "publisher": "青谷村誌編輯部",
+        "material_types": [
+          "図書"
+        ],
+        "availability": "transmission",
+        "availability_label": "Transmission service only (registered individuals in Japan, or participating libraries)",
+        "ndlsearch_url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000000695710",
+        "itemno": "R100000002-I000000695710",
+        "digital": [
+          {
+            "pid": "1682641",
+            "viewer": "https://dl.ndl.go.jp/pid/1682641",
+            "doi": "https://doi.org/10.11501/1682641",
+            "info_uri": "info:ndljp/pid/1682641"
+          }
+        ],
+        "identifiers": {
+          "ndl_bib_id": "000000695710",
+          "jpno": "46034759"
+        }
+      },
+      {
+        "title": "秋田県北秋田郡上川沿村誌",
+        "creators": [
+          "上川沿村 (秋田県)"
+        ],
+        "date": "昭11",
+        "year": "1936",
+        "publisher": "上川沿村",
+        "material_types": [
+          "図書"
+        ],
+        "availability": "transmission",
+        "availability_label": "Transmission service only (registered individuals in Japan, or participating libraries)",
+        "ndlsearch_url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000000704987",
+        "itemno": "R100000002-I000000704987",
+        "digital": [
+          {
+            "pid": "1222887",
+            "viewer": "https://dl.ndl.go.jp/pid/1222887",
+            "doi": "https://doi.org/10.11501/1222887",
+            "info_uri": "info:ndljp/pid/1222887"
+          }
+        ],
+        "identifiers": {
+          "ndl_bib_id": "000000704987",
+          "jpno": "46044321"
+        }
+      }
+    ],
+    "attribution": {
+      "ja": "このサービスは、国立国会図書館サーチのAPIを用いています。",
+      "en": "This service uses the NDL Search API (国立国会図書館サーチ), National Diet Library, Japan."
+    }
+  }
+}

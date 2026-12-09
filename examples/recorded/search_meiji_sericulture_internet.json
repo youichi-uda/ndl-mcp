@@ -1,0 +1,119 @@
+{
+  "tool": "search",
+  "arguments": {
+    "keyword": "養蚕",
+    "era": "meiji",
+    "availability": "internet",
+    "limit": 4
+  },
+  "result": {
+    "query": "anywhere=\"養蚕\" AND from=\"1868\" AND until=\"1912\" AND dpid=ARinternet",
+    "total": 1841,
+    "returned": 4,
+    "start": 1,
+    "next_start": 5,
+    "records": [
+      {
+        "title": "愛知県海西郡統計概覧 明治41年度",
+        "creators": [
+          "海西郡 (愛知県)"
+        ],
+        "date": "明43,44",
+        "year": "1911",
+        "publisher": "愛知県海西郡",
+        "material_types": [
+          "図書"
+        ],
+        "availability": "internet",
+        "availability_label": "Internet-public (anyone can view online)",
+        "ndlsearch_url": "https://ndlsearch.ndl.go.jp/books/R100000039-I806679",
+        "itemno": "R100000039-I806679",
+        "digital": [
+          {
+            "pid": "806679",
+            "viewer": "https://dl.ndl.go.jp/pid/806679",
+            "doi": "https://doi.org/10.11501/806679",
+            "info_uri": "info:ndljp/pid/806679"
+          }
+        ]
+      },
+      {
+        "title": "愛知県海西郡統計概覧 明治42年度",
+        "creators": [
+          "海西郡 (愛知県)"
+        ],
+        "date": "明43,44",
+        "year": "1911",
+        "publisher": "愛知県海西郡",
+        "material_types": [
+          "図書"
+        ],
+        "availability": "internet",
+        "availability_label": "Internet-public (anyone can view online)",
+        "ndlsearch_url": "https://ndlsearch.ndl.go.jp/books/R100000039-I806680",
+        "itemno": "R100000039-I806680",
+        "digital": [
+          {
+            "pid": "806680",
+            "viewer": "https://dl.ndl.go.jp/pid/806680",
+            "doi": "https://doi.org/10.11501/806680",
+            "info_uri": "info:ndljp/pid/806680"
+          }
+        ]
+      },
+      {
+        "title": "愛知縣勸業雜誌 第17號 明治23年6月發兌(不賣)",
+        "creators": [
+          "第二課 編"
+        ],
+        "date": "1890-1892",
+        "year": "1890",
+        "publisher": "愛知縣",
+        "material_types": [
+          "図書"
+        ],
+        "availability": "internet",
+        "availability_label": "Internet-public (anyone can view online)",
+        "ndlsearch_url": "https://ndlsearch.ndl.go.jp/books/R100000039-I1080865",
+        "itemno": "R100000039-I1080865",
+        "digital": [
+          {
+            "pid": "1080865",
+            "viewer": "https://dl.ndl.go.jp/pid/1080865",
+            "doi": "https://doi.org/10.11501/1080865",
+            "info_uri": "info:ndljp/pid/1080865"
+          }
+        ]
+      },
+      {
+        "title": "愛知縣勸業雜誌 第22号 明治27年3月調(不發賣)",
+        "creators": [
+          "内務部第三課 編"
+        ],
+        "date": "1894-1895",
+        "year": "1894",
+        "publisher": "愛知縣",
+        "material_types": [
+          "図書"
+        ],
+        "availability": "internet",
+        "availability_label": "Internet-public (anyone can view online)",
+        "ndlsearch_url": "https://ndlsearch.ndl.go.jp/books/R100000039-I1080875",
+        "itemno": "R100000039-I1080875",
+        "digital": [
+          {
+            "pid": "1080875",
+            "viewer": "https://dl.ndl.go.jp/pid/1080875",
+            "doi": "https://doi.org/10.11501/1080875",
+            "info_uri": "info:ndljp/pid/1080875"
+          }
+        ]
+      }
+    ],
+    "attribution": {
+      "ja": "このサービスは、国立国会図書館サーチのAPIを用いています。",
+      "en": "This service uses the NDL Search API (国立国会図書館サーチ), National Diet Library, Japan."
+    },
+    "note": "NDL Search returns at most the first 500 hits. Narrow the search (title, era, subject) to see the rest."
+  }
+}

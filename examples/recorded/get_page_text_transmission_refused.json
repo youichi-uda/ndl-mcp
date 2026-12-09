@@ -1,0 +1,19 @@
+{
+  "tool": "get_page_text",
+  "arguments": {
+    "pid": "1682641",
+    "frame": 10
+  },
+  "result": {
+    "pid": "1682641",
+    "frame": 10,
+    "link": "https://dl.ndl.go.jp/pid/1682641/1/10",
+    "text": null,
+    "refused": true,
+    "reason": "This item is not internet-public with expired copyright (Public Domain Mark), so this server does not fetch or return its text. Open the link instead if you have access.",
+    "attribution": {
+      "ja": "このサービスは、国立国会図書館サーチのAPIを用いています。",
+      "en": "This service uses the NDL Search API (国立国会図書館サーチ), National Diet Library, Japan."
+    }
+  }
+}

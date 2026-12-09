@@ -1,0 +1,65 @@
+{
+  "tool": "get_record",
+  "arguments": {
+    "identifier": "1311050"
+  },
+  "result": {
+    "record": {
+      "itemno": "R100000039-I1311050",
+      "ndlsearch_url": "https://ndlsearch.ndl.go.jp/books/R100000039-I1311050",
+      "title": "江戸名所図会　九・真乳山　三浦屋揚巻",
+      "creators": [
+        "豊国"
+      ],
+      "creator_readings": [
+        ""
+      ],
+      "creator_statement": "豊国",
+      "publisher": "伊勢屋忠介",
+      "date": "嘉永５",
+      "year": "1852",
+      "series": "江戸名所図会",
+      "material_types": [
+        "和古書",
+        "視覚障害者向け資料"
+      ],
+      "doi": "10.11501/1311050",
+      "pid": "1311050",
+      "digital_pids": [
+        "1311050"
+      ],
+      "part_of_pid": "1311895",
+      "access_rights": "インターネット公開",
+      "rights": "PDM",
+      "publication_name": "俳優似顔東錦絵",
+      "descriptions": [
+        "資料形態 : テキストデータ プレーンテキスト",
+        "コレクション : 国立国会図書館デジタルコレクション > デジタル化資料 > 古典籍資料（貴重書等） > 錦絵"
+      ]
+    },
+    "availability": {
+      "class": "internet",
+      "label_ja": "インターネット公開（ログインなしで閲覧可能）",
+      "label_en": "Internet-public (anyone can view online)",
+      "content_returned_by_this_server": true
+    },
+    "how_to_access": {
+      "en": "Anyone can view this item online at dl.ndl.go.jp without logging in. Items whose copyright has expired (Public Domain Mark, 保護期間満了) may be reused freely, commercially too, without asking NDL; NDL asks you to name it as the source. A few internet-public items are public by permission (許諾) or by an orphan-works ruling (裁定); those still need the rights holder's permission to reuse. This server returns OCR text and IIIF image links only for Public Domain items.",
+      "ja": "国立国会図書館デジタルコレクションでログインなしに誰でも閲覧できます。著作権保護期間が満了した資料（PDM）は、営利目的を含め申請不要で自由に利用でき、出典として国立国会図書館を明示するよう求められています。インターネット公開でも「許諾」「裁定」による公開資料は、二次利用に権利者の許諾が必要です。このサーバーが OCR テキストや IIIF 画像リンクを返すのは保護期間満了（PDM）の資料だけです。"
+    },
+    "digital": [
+      {
+        "pid": "1311050",
+        "viewer": "https://dl.ndl.go.jp/pid/1311050",
+        "doi": "https://doi.org/10.11501/1311050",
+        "info_uri": "info:ndljp/pid/1311050",
+        "frame_link_template": "https://dl.ndl.go.jp/pid/1311050/1/{frame}",
+        "iiif_manifest": "https://dl.ndl.go.jp/api/iiif/1311050/manifest.json"
+      }
+    ],
+    "attribution": {
+      "ja": "このサービスは、国立国会図書館サーチのAPIを用いています。",
+      "en": "This service uses the NDL Search API (国立国会図書館サーチ), National Diet Library, Japan."
+    }
+  }
+}

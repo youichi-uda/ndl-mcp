@@ -1,0 +1,19 @@
+{
+  "tool": "cite",
+  "arguments": {
+    "identifier": "1682641",
+    "style": "chicago",
+    "lang": "ja",
+    "frame": 10,
+    "accessed": "2026-12-09"
+  },
+  "result": {
+    "citation": "小田定成編. 『青谷村誌』. 京都府綴喜郡青谷村: 青谷村誌編輯部, 昭和16 (1941). コマ 10. https://dl.ndl.go.jp/pid/1682641/1/10 (参照 2026-12-09).",
+    "style": "chicago",
+    "lang": "ja",
+    "attribution": {
+      "ja": "このサービスは、国立国会図書館サーチのAPIを用いています。",
+      "en": "This service uses the NDL Search API (国立国会図書館サーチ), National Diet Library, Japan."
+    }
+  }
+}

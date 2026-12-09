@@ -9,6 +9,7 @@ commercial and continuous. Docs: https://lab.ndl.go.jp/service/tsugidigi/apiinfo
 from __future__ import annotations
 
 import html
+import json
 import re
 from dataclasses import dataclass, field
 
@@ -136,6 +137,15 @@ async def page_text(client: PoliteClient, pid: str, frame: int) -> str | None:
     if resp.status == 404:
         return None
     data = _json(resp, "page text")
-    if isinstance(data, dict):
-        return " ".join((data.get("contents") or "").split()) or None
-    return None
+    if not isinstance(data, dict):
+        return None
+    text = data.get("contents")
+    if not text and data.get("coordjson"):
+        # The single-page endpoint leaves "contents" empty and gives OCR lines with coordinates,
+        # in NDL's reading order.
+        try:
+            lines = json.loads(data["coordjson"])
+            text = "\n".join(str(x.get("contenttext", "")) for x in lines if x.get("contenttext"))
+        except (ValueError, TypeError, AttributeError):
+            text = None
+    return text.strip() if text else None

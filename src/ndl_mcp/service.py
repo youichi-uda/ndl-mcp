@@ -16,7 +16,7 @@ from dataclasses import asdict
 
 from . import availability as av
 from . import iiif, lab
-from .citation import format_citation
+from .citation import format_citation, full_title
 from .http import NDLError, PoliteClient
 from .links import IIIF_MANIFEST, frame_link, item_links, parse_itemno, parse_pid
 from .sru import SRU_URL, Record, build_cql, era_range, parse_response, sru_params
@@ -56,7 +56,7 @@ def _classify(rec: Record, access_filter: str | None) -> str:
 
 def _summary(rec: Record, cls: str) -> dict:
     out = {
-        "title": rec.title + (f" {rec.volume}" if rec.volume else ""),
+        "title": full_title(rec),
         "creators": rec.creators or ([rec.creator_statement] if rec.creator_statement else []),
         "date": rec.date or rec.year,
         "year": rec.year,
@@ -106,27 +106,28 @@ class NDLService:
             e_from, e_until = era_range(era)
             from_year = from_year if from_year is not None else e_from
             until_year = until_year if until_year is not None else e_until
+        limit = max(1, min(int(limit), MAX_LIMIT))
         cql = build_cql(
             keyword=keyword, title=title, creator=creator, publisher=publisher, subject=subject, ndc=ndc,
             from_year=from_year, until_year=until_year,
             access_code=av.AR_CODES[access] if access else None, digital_only=digital_only,
         )
-        limit = max(1, min(int(limit), MAX_LIMIT))
         resp = await self.client.get(SRU_URL, sru_params(cql, start, limit))
         result = parse_response(resp.text)
-        records = [_summary(r, _classify(r, access)) for r in result.records]
+        total = result.total
+        merged = [_summary(r, _classify(r, access)) for r in result.records]
         out = {
             "query": cql,
-            "total": result.total,
-            "returned": len(records),
+            "total": total,
+            "returned": len(merged),
             "start": start,
             "next_start": result.next_position if result.next_position and result.next_position <= 500 else None,
-            "records": records,
+            "records": merged,
             "attribution": ATTRIBUTION,
         }
-        if result.total > 500:
+        if total > 500:
             out["note"] = "NDL Search returns at most the first 500 hits. Narrow the search (title, era, subject) to see the rest."
-        if any(r["availability"] == av.UNRESOLVED for r in records):
+        if any(r["availability"] == av.UNRESOLVED for r in merged):
             out["availability_note"] = (
                 "Records marked 'unresolved' have a digitised copy whose access class was not checked. "
                 "Call get_record, or search again with availability='internet' / 'transmission' / 'in_library'."
@@ -163,12 +164,14 @@ class NDLService:
         cls = _classify(rec, None)
         if cls != av.UNRESOLVED:
             return cls
-        for cand in av.CLASSES:
+        # A digitised copy is internet, transmission or in-library. Check the first two and conclude the third
+        # by elimination: the ARkannai query is very slow on NDL's side (it timed out at 60 s in testing).
+        for cand in (av.INTERNET, av.TRANSMISSION):
             cql = build_cql(itemno=rec.itemno, access_code=av.AR_CODES[cand])
             resp = await self.client.get(SRU_URL, sru_params(cql, 1, 1))
             if parse_response(resp.text).total > 0:
                 return cand
-        return av.UNRESOLVED
+        return av.IN_LIBRARY
 
     async def get_record(self, identifier: str) -> dict:
         rec, focus_pid = await self._fetch_record(identifier)
@@ -256,6 +259,7 @@ class NDLService:
         classic: bool | None = None,
         ndc: str | None = None,
         sort: str | None = None,
+        locate_frames: int = 3,
     ) -> dict:
         if not keyword or not keyword.strip():
             raise ValueError("keyword is required")
@@ -266,7 +270,7 @@ class NDLService:
             "scope": "NDL Lab full-text index: public-domain books (~280,000) and classical works (~80,000) only. "
                      "Transmission-service and in-library items are not in this index.",
             "attribution": {**ATTRIBUTION, "full_text": LAB_ATTRIBUTION},
-            "tip": "OCR of pre-war books uses old character forms (e.g. 蠶 for 蚕, 國 for 国). Try both.",
+            "tip": "OCR text contains recognition errors. Short keywords find more; check quotes against the page image.",
         }
         if pid:
             p = parse_pid(pid)
@@ -284,10 +288,18 @@ class NDLService:
             self.client, keyword, size=limit, start=start, classic=classic, ndc=ndc, sort=sort
         )
         results = []
-        for b in books:
+        locate_frames = max(0, min(int(locate_frames), 10))
+        for n, b in enumerate(books):
+            hit_frames = []
+            if n < locate_frames and not any(sn.frame for sn in b.snippets):
+                # Body-text highlights carry no frame number; one in-book search finds the frames.
+                _, pages = await lab.search_pages(self.client, b.pid, keyword, size=3)
+                hit_frames = [
+                    {"frame": h.frame, "snippet": h.snippet, "link": frame_link(b.pid, h.frame)} for h in pages if h.frame
+                ]
             results.append({
                 "pid": b.pid,
-                "title": b.title + (f" {b.volume}" if b.volume else ""),
+                "title": b.title if (not b.volume or b.volume in b.title) else f"{b.title} {b.volume}",
                 "responsibility": b.responsibility,
                 "publisher": b.publisher,
                 "published": b.published,
@@ -298,6 +310,7 @@ class NDLService:
                     {"text": s.text, "frame": s.frame, "link": frame_link(b.pid, s.frame) if s.frame else None}
                     for s in b.snippets
                 ],
+                **({"matching_frames": hit_frames} if hit_frames else {}),
             })
         return {**common, "total": total, "start": start, "results": results}
 
@@ -369,5 +382,5 @@ class NDLService:
                 "about 2.78 million items can now be read through them. Some newly added items are not yet "
                 "full-text searchable. https://www.ndl.go.jp/news/fy2026/261204_01"
             ),
-            "individual_service": "https://www.ndl.go.jp/jp/use/digital_transmission/individuals_index.html",
+            "individual_service": "https://www.ndl.go.jp/use/digital_transmission_individuals",
         }

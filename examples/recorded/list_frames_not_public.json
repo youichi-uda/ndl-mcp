@@ -1,0 +1,23 @@
+{
+  "tool": "list_frames",
+  "arguments": {
+    "pid": "14324286"
+  },
+  "result": {
+    "pid": "14324286",
+    "viewer": "https://dl.ndl.go.jp/pid/14324286",
+    "doi": "https://doi.org/10.11501/14324286",
+    "info_uri": "info:ndljp/pid/14324286",
+    "attribution": {
+      "ja": "このサービスは、国立国会図書館サーチのAPIを用いています。",
+      "en": "This service uses the NDL Search API (国立国会図書館サーチ), National Diet Library, Japan."
+    },
+    "internet_public": false,
+    "frame_link_template": "https://dl.ndl.go.jp/pid/14324286/1/{frame}",
+    "note": "NDL's IIIF service does not serve this item, so it is not internet-public (transmission-service or in-library only, or restricted). Frame count is not available here. Use the frame link template with a frame number you already know; the page opens for users who have access. This server does not fetch its pages.",
+    "how_to_access": {
+      "en": "Still under copyright (or status unconfirmed) and out of commerce. You can read it (1) at home through the Individual Digitised Materials Transmission Service — you need a full NDL user registration and must live in Japan — or (2) at a public or university library that takes part in the Library Transmission Service. The service terms forbid sending or uploading what you view, screenshots included. This server only gives the link; it never fetches the pages or their text.",
+      "ja": "著作権保護期間中などで入手困難な資料です。(1) 個人向けデジタル化資料送信サービス（日本国内居住の本登録利用者）で自宅から、または (2) 図書館向けデジタル化資料送信サービスの参加館で閲覧できます。利用規約により、閲覧した画像等を（スクリーンショットを含め）送信・アップロードすることは禁止されています。このサーバーはリンクを返すだけで、画像や本文を取得しません。"
+    }
+  }
+}

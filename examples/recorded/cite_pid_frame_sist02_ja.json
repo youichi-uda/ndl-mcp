@@ -1,0 +1,19 @@
+{
+  "tool": "cite",
+  "arguments": {
+    "identifier": "987190",
+    "style": "sist02",
+    "lang": "ja",
+    "frame": 6,
+    "accessed": "2026-12-09"
+  },
+  "result": {
+    "citation": "小林万吾 編. 新撰中等習画帖 第4巻. 再版, 国光印刷, 大正8 (1919). 国立国会図書館デジタルコレクション, コマ 6, https://dl.ndl.go.jp/pid/987190/1/6, (参照 2026-12-09).",
+    "style": "sist02",
+    "lang": "ja",
+    "attribution": {
+      "ja": "このサービスは、国立国会図書館サーチのAPIを用いています。",
+      "en": "This service uses the NDL Search API (国立国会図書館サーチ), National Diet Library, Japan."
+    }
+  }
+}

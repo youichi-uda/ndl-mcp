@@ -31,7 +31,7 @@ USER_AGENT = os.environ.get("NDL_MCP_USER_AGENT") or f"ndl-mcp/{__version__} (MC
 
 DEFAULT_MIN_INTERVAL = 1.5  # seconds between requests
 DEFAULT_TTL = 7 * 24 * 3600  # bibliographic data changes slowly
-DEFAULT_TIMEOUT = 30.0
+DEFAULT_TIMEOUT = 60.0
 RETRY_STATUSES = {429, 502, 503, 504}
 MAX_RETRIES = 4
 BACKOFF_BASE = 4.0  # 4, 8, 16, 32 s
@@ -198,9 +198,12 @@ class PoliteClient:
                     r = await client.get(url, params=clean)
                 except httpx.TimeoutException as e:
                     self._last_request_end = time.monotonic()
+                    if attempt < 1:  # one retry after a pause; NDL is sometimes slow under load
+                        attempt += 1
+                        await self._sleep(self.backoff_base * 2)
+                        continue
                     raise NDLError(f"NDL did not answer within {DEFAULT_TIMEOUT:.0f}s ({url}). Try again later.") from e
                 except httpx.HTTPError as e:
-                    self._last_request_end = time.monotonic()
                     raise NDLError(f"Network error talking to NDL ({url}): {e}") from e
                 finally:
                     self._last_request_end = time.monotonic()

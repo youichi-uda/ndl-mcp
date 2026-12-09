@@ -1,0 +1,6 @@
+{
+ "url": "https://ndlsearch.ndl.go.jp/api/sru?operation=searchRetrieve&version=1.2&recordSchema=dcndl&recordPacking=string&query=itemno%3D%22R100000002-I000002596122%22+AND+dpid%3DARsoshin&startRecord=1&maximumRecords=1",
+ "status": 200,
+ "content_type": "text/xml;charset=UTF-8",
+ "text": "<searchRetrieveResponse xmlns=\"http://www.loc.gov/zing/srw/\">\n  <diagnostics>\n    <diagnostic xmlns=\"http://www.loc.gov/zing/srw/diagnostic/\">\n      <uri>info:srw/diagnostic/1/1</uri>\n      <details>An error occurred</details>\n      <message>Record does not exist</message>\n    </diagnostic>\n  </diagnostics>\n</searchRetrieveResponse>"
+}

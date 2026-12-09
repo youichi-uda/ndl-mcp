@@ -1,0 +1,78 @@
+{
+  "tool": "search",
+  "arguments": {
+    "title": "江戸名所図会",
+    "limit": 3
+  },
+  "result": {
+    "query": "title=\"江戸名所図会\"",
+    "total": 984,
+    "returned": 3,
+    "start": 1,
+    "next_start": 4,
+    "records": [
+      {
+        "title": "荒川・北・板橋・練馬区",
+        "creators": [
+          "多田 光"
+        ],
+        "date": "34(13) 1969.11.00",
+        "year": "1969-11-00",
+        "publisher": "東京 : ぎょうせい",
+        "series": "川柳江戸名所図会",
+        "material_types": [
+          "記事・論文"
+        ],
+        "availability": "in_library",
+        "availability_label": "In-library only (NDL Tokyo / Kansai / International Library of Children's Literature)",
+        "ndlsearch_url": "https://ndlsearch.ndl.go.jp/books/R000000004-I966246",
+        "itemno": "R000000004-I966246",
+        "published_in": "国文学 : 解釈と鑑賞 / 至文堂 編",
+        "identifiers": {
+          "ndl_bib_id": "966246"
+        }
+      },
+      {
+        "title": "アンベールが見た江戸の風景--「三井越後屋」をめぐるクレポン模写図と『江戸名所図会』の挿絵の比較",
+        "creators": [
+          "鈴木 章生"
+        ],
+        "date": "(17) 2009.2",
+        "year": "2009-02",
+        "publisher": "東京 : 旅の文化研究所",
+        "series": "特定研究プロジェクト「絵図にみる幕末・明治」成果論文",
+        "material_types": [
+          "記事・論文"
+        ],
+        "availability": "not_digitised",
+        "availability_label": "No digitised copy in the Digital Collections",
+        "ndlsearch_url": "https://ndlsearch.ndl.go.jp/books/R000000004-I10210670",
+        "itemno": "R000000004-I10210670",
+        "published_in": "旅の文化研究所研究報告 = Bulletin of the Institute for the Culture of Travel / 「研究報告」編集委員会 編",
+        "identifiers": {
+          "ndl_bib_id": "10210670"
+        }
+      },
+      {
+        "title": "「今川橋」「尾張町」",
+        "date": "1997",
+        "year": "1997",
+        "publisher": "筑摩書房",
+        "material_types": [
+          "記事・論文"
+        ],
+        "availability": "not_digitised",
+        "availability_label": "No digitised copy in the Digital Collections",
+        "ndlsearch_url": "https://ndlsearch.ndl.go.jp/books/R100000136-I1571980075557705088",
+        "itemno": "R100000136-I1571980075557705088",
+        "published_in": "新訂江戸名所図会"
+      }
+    ],
+    "attribution": {
+      "ja": "このサービスは、国立国会図書館サーチのAPIを用いています。",
+      "en": "This service uses the NDL Search API (国立国会図書館サーチ), National Diet Library, Japan."
+    },
+    "kanji_tip": "For pre-war material also try the old kanji form: 江戸名所圖會 (or pass kanji_form='both').",
+    "note": "NDL Search returns at most the first 500 hits. Narrow the search (title, era, subject) to see the rest."
+  }
+}

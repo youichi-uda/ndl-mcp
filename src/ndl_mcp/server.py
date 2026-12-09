@@ -119,7 +119,7 @@ async def list_frames(
 
 @mcp.tool(annotations=_READ_ONLY)
 async def fulltext_search(
-    keyword: Annotated[str, Field(description="Words to find in the OCR text. Pre-war books use old kanji (國, 蠶 …).")],
+    keyword: Annotated[str, Field(description="Words to find in the OCR text (old and new kanji forms match each other).")],
     pid: Annotated[str | None, Field(description="Search inside this one book only (returns matching frames).")] = None,
     limit: Annotated[int, Field(ge=1, le=50)] = 10,
     start: Annotated[int, Field(ge=0, description="0-based offset.")] = 0,
@@ -128,13 +128,16 @@ async def fulltext_search(
     sort: Annotated[
         Literal["relevance", "publishyear", "publishyear:desc"], Field(description="Sort order.")
     ] = "relevance",
+    locate_frames: Annotated[
+        int, Field(ge=0, le=10, description="For the top N books, look up which frames match (one extra request each).")
+    ] = 3,
 ) -> dict:
     """Full-text search of public-domain books via NDL Lab's 次世代デジタルライブラリー (experimental).
     Returns OCR snippets with frame numbers and links. Copyrighted material is not in this index."""
     try:
         return await service().fulltext_search(
             keyword, pid=pid, limit=limit, start=start, classic=classical_only, ndc=ndc,
-            sort=None if sort == "relevance" else sort,
+            sort=None if sort == "relevance" else sort, locate_frames=locate_frames,
         )
     except (NDLError, ValueError) as e:
         return _err(e)

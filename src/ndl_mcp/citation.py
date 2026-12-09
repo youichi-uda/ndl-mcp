@@ -66,6 +66,13 @@ def _link(rec: Record, frame: int | None) -> str:
     return rec.ndlsearch_url
 
 
+def full_title(rec: Record) -> str:
+    """Title plus volume, unless the catalogue title already contains the volume."""
+    if rec.volume and _nfkc(rec.volume) not in _nfkc(rec.title):
+        return f"{rec.title} {rec.volume}"
+    return rec.title
+
+
 def _is_article(rec: Record) -> bool:
     return bool(rec.publication_name) and ("記事" in rec.material_types or "論文" in " ".join(rec.material_types) or bool(rec.page_range))
 
@@ -139,8 +146,7 @@ def _sist02(rec, lang, url, online, frame, accessed) -> str:
                 seg += f", p. {_nfkc(rec.page_range)}"
             parts.append(seg + ".")
         else:
-            title = rec.title + (f" {rec.volume}" if rec.volume else "")
-            parts.append(title.rstrip(". ") + ".")
+            parts.append(full_title(rec).rstrip(". ") + ".")
             pub = ", ".join(x for x in (rec.edition, rec.publisher, _date_ja(rec), _pages(rec)) if x)
             if rec.series:
                 pub += f", ({rec.series})"
@@ -159,7 +165,8 @@ def _sist02(rec, lang, url, online, frame, accessed) -> str:
     # English rendering of the SIST 02 order
     names = _en_names(rec)
     if names:
-        parts.append("; ".join(names) + (", ed." if _is_editor(rec) else "") + ".")
+        role = (", eds" if len(names) > 1 else ", ed") if _is_editor(rec) else ""
+        parts.append("; ".join(names) + role + ".")
     parts.append(_en_title(rec).rstrip(". ") + ".")
     if _is_article(rec):
         seg = ", ".join(x for x in (rec.publication_name, _year(rec), rec.publication_volume) if x)
@@ -199,7 +206,7 @@ def _chicago(rec, lang, url, online, frame, accessed) -> str:
                 seg += f": {_nfkc(rec.page_range)}"
             parts.append(seg + ".")
         else:
-            parts.append(f"『{rec.title}{(' ' + rec.volume) if rec.volume else ''}』.")
+            parts.append(f"『{full_title(rec)}』.")
             place = _nfkc(rec.publisher_place)
             pub = f"{place}: " if place else ""
             pub += ", ".join(x for x in (rec.publisher, _date_ja(rec)) if x)
@@ -228,7 +235,8 @@ def _chicago(rec, lang, url, online, frame, accessed) -> str:
             seg += f": {_nfkc(rec.page_range)}"
         parts.append(seg + ".")
     else:
-        parts.append(f"{_en_title(rec)}{(' ' + rec.volume) if rec.volume else ''}.")
+        vol = rec.volume if rec.volume and _nfkc(rec.volume) not in _nfkc(rec.title) else ""
+        parts.append(f"{_en_title(rec)}{(' ' + vol) if vol else ''}.")
         place = _place_en(rec.publisher_place)
         publisher = romanize(rec.publisher_reading, capitalize="all") if rec.publisher_reading else rec.publisher
         pub = f"{place}: " if place else ""

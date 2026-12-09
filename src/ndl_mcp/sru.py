@@ -237,7 +237,7 @@ def parse_rdf(rdf: ET.Element) -> Record | None:
     rec.page_range = _text(main.find("dcndl:pageRange", NS))
     rec.access_rights = _text(main.find("dcterms:accessRights", NS))
     rights = [_text(r) for r in main.findall("dcterms:rights", NS)]
-    rec.rights = next((r for r in rights if r.upper() == "PDM"), rights[0] if rights else "")
+    rec.rights = "PDM" if any(r.upper() == "PDM" for r in rights) else (rights[0] if rights else "")
     rec.descriptions = _uniq(_text(d) for d in main.findall("dcterms:description", NS))
 
     subjects = []

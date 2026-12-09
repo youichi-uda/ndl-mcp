@@ -1,0 +1,159 @@
+{
+  "tool": "fulltext_search",
+  "arguments": {
+    "keyword": "ペンギン",
+    "limit": 3
+  },
+  "result": {
+    "keyword": "ペンギン",
+    "scope": "NDL Lab full-text index: public-domain books (~280,000) and classical works (~80,000) only. Transmission-service and in-library items are not in this index.",
+    "attribution": {
+      "ja": "このサービスは、国立国会図書館サーチのAPIを用いています。",
+      "en": "This service uses the NDL Search API (国立国会図書館サーチ), National Diet Library, Japan.",
+      "full_text": "Full text: NDL Lab 次世代デジタルライブラリー (experimental), Public Domain Mark. OCR may contain errors; check the page image."
+    },
+    "tip": "OCR of pre-war books uses old character forms (e.g. 蠶 for 蚕, 國 for 国). Try both.",
+    "total": 671,
+    "start": 0,
+    "results": [
+      {
+        "pid": "917323",
+        "title": "国家の起原 : ドラコー王朝",
+        "responsibility": "岩佐作太郎 訳",
+        "publisher": "黒人社",
+        "published": "1926",
+        "frames": 19,
+        "classical": false,
+        "viewer": "https://dl.ndl.go.jp/pid/917323",
+        "doi": "https://doi.org/10.11501/917323",
+        "info_uri": "info:ndljp/pid/917323",
+        "snippets": [
+          {
+            "text": "彼れはろして【ペンギン】國最初の王となつた。ベンギン國一の富豪で勢力家となつた。",
+            "frame": null,
+            "link": null
+          },
+          {
+            "text": "或は又た【ペンギン】の人達が魔の石のまわりで踊つたり、ニンフの棲む泉の水を飮んだりしたのかも知れない。『そうとすれば、お〓!【ペンギン】の子等よ。",
+            "frame": null,
+            "link": null
+          },
+          {
+            "text": "【ペンギン】の子等よ、お前方の中に眞に純な處女がゐるならば、十字の印に身をかためて龍と戰つてほしい」と、かう言ふのと、たそこで、若いサミユヱルはその翌日から、腹に力を入れて、二人の供をつれて『龍の災害から【ペンギン】",
+            "frame": null,
+            "link": null
+          }
+        ],
+        "matching_frames": [
+          {
+            "frame": 3,
+            "snippet": "これは、生粋の巴里子アナトール·フランスの著名【ペンギン】の島の歷史中の古代編のちぢめたものだ。讀んで行くうちに、知らず、識らずに、誰にでも國家の起源、王朝のなり立ちを了解するこ…",
+            "link": "https://dl.ndl.go.jp/pid/917323/1/3"
+          },
+          {
+            "frame": 4,
+            "snippet": "…前と話して居る俺れは迷ひ出た亡靈ぢやない。腕力と威力との一杯な殿御だ。俺れは近々に大儲けをするつもりだ』『まあ!あなたは【ペンギン】國のものでありながら、どうして大儲けをすると言ふの?『俺様の智慧で!』『あなたはわし達と一〓に居た時分から、釣と狩とが上…",
+            "link": "https://dl.ndl.go.jp/pid/917323/1/4"
+          },
+          {
+            "frame": 5,
+            "snippet": "…せん!』クラカンは長い間、薄暗い、靜けさの中でオルプローズを見つめてゐた。そしてから『オルプローズ!わしの家に來ないか、【ペンギン】國で一番賢い、一番勇ましい男の家に來る氣はないか?そうすれあ、わしはお前さんを女房にするぜ』すると、俯きながら彼女は『わ…",
+            "link": "https://dl.ndl.go.jp/pid/917323/1/5"
+          }
+        ]
+      },
+      {
+        "pid": "948851",
+        "title": "へちまのかは",
+        "responsibility": "杉村楚人冠 著",
+        "publisher": "至誠堂書店",
+        "published": "1914",
+        "frames": 262,
+        "classical": false,
+        "viewer": "https://dl.ndl.go.jp/pid/948851",
+        "doi": "https://doi.org/10.11501/948851",
+        "info_uri": "info:ndljp/pid/948851",
+        "snippets": [
+          {
+            "text": "【ペンギン】の群つた中を故意に疾走すさすがるとか、又は【ペンギン】の體に手を觸れるとかすると、流石に驚いて飛び立つことがある。",
+            "frame": null,
+            "link": null
+          },
+          {
+            "text": "べつじん別人でもない、【ペンギン】である。こさては濃なんきよく愈々南極415) (【ペンギン】である。=およはかめ凡そ天下に【ペンギン】ほど人を馬鹿にしたものはない。",
+            "frame": null,
+            "link": null
+          },
+          {
+            "text": "或種の【ペンギン】は、丁度襟の處に黑い線があるので、丸で黑の襟飾を締めたやうにも見える。人間に似た所はこれ許りでない。【ペンギン】と【ペンギン】とが出會ふ時は、互にお辭儀をするやうな體で首を下げる。",
+            "frame": null,
+            "link": null
+          }
+        ],
+        "matching_frames": [
+          {
+            "frame": 22,
+            "snippet": "…毒語···三七九) 7 (三八五三九二五の卷續驢事馬事一猥褻なる圖書の公許二時間屬行(四〇五)三やかましきは女(四〇六)【ペンギン】伯林の春衣妻といさかひて·四〇一-四一〇(四〇一)二四一四三二次四三五",
+            "link": "https://dl.ndl.go.jp/pid/948851/1/22"
+          },
+          {
+            "frame": 233,
+            "snippet": "… -數へれば日本に卷の五魚を得ることは、網の一目によるなれど、之を得ること難し。-神皇正統記衆目の力なければ、(410)【ペンギン】(411)主として、シヤツクルトン、スコツト、クック、ジエルラーシユ、グレキンク及ノルデンショルドの五家の南極探檢記に據…",
+            "link": "https://dl.ndl.go.jp/pid/948851/1/233"
+          },
+          {
+            "frame": 235,
+            "snippet": "…鳥がある。およたんとあるの上に泳ぎ著くと、さながら隊伍を組んだやうに打ち連れて、立つて歩いて行く。べつじん別人でもない、【ペンギン】である。こさては濃なんきよく愈々南極415) (ペンギンである。=およはかめ凡そ天下にペンギンほど人を馬鹿にしたものはな…",
+            "link": "https://dl.ndl.go.jp/pid/948851/1/235"
+          }
+        ]
+      },
+      {
+        "pid": "1716435",
+        "title": "南極土産 : 片吟鳥の話 1",
+        "responsibility": "多田恵一 著",
+        "publisher": "春陽堂",
+        "published": "1912",
+        "frames": 42,
+        "classical": false,
+        "viewer": "https://dl.ndl.go.jp/pid/1716435",
+        "doi": "https://doi.org/10.11501/1716435",
+        "info_uri": "info:ndljp/pid/1716435",
+        "snippets": [
+          {
+            "text": "じんげんねん人間の一ケ年は、ペンヂンいつきつつや片吟鳥の一晝夜ですからはかい二十日も生きれば、【ペンギン】てついつしょうをは片吟鳥の一生は畢るわけであります。",
+            "frame": null,
+            "link": null
+          },
+          {
+            "text": "が氣の弱い片吟ですから、の一番大なる片吟の頭上を一撃しますと、ばんすわおほん【ペンギン】ンタきE15たちまちげきゆんわくに、してしまふのです。",
+            "frame": null,
+            "link": null
+          },
+          {
+            "text": "えい英國えい【ペンギン】てうおんかんかth片吟鳥は音樂が好きな鳥であります。",
+            "frame": null,
+            "link": null
+          }
+        ],
+        "matching_frames": [
+          {
+            "frame": 4,
+            "snippet": "烏は春樹多田惠一著わたくしどもたんけん四私共の探檢に行きました、なん、きよくたいりく南極の大陸で、はみや【ペンギン】ていつ番のお土產は片吟鳥といふ、きー(50g) )奇妙な鳥であ",
+            "link": "https://dl.ndl.go.jp/pid/1716435/1/4"
+          },
+          {
+            "frame": 5,
+            "snippet": "二ります。さいねん昨年めいちねん(明治四十四年)なつの夏かた、わたくしのむら私と野村せんあいつ船長とが、さいきよこんびたきしいつせつかへ再擧準備の爲め歸朝した節持ち歸パンギントンかしとときてんのつい片吟鳥は、畏くも、時の天皇陛パンギントン片…",
+            "link": "https://dl.ndl.go.jp/pid/1716435/1/5"
+          },
+          {
+            "frame": 6,
+            "snippet": "四その だいせうおよびけいろせつあとゐ其大小及毛色の少々違つて居【ペンギン】しつ)片吟鳥には、ところる處があつて、よとほほどしかる方四通り程の種類がありますが、けいusi其形狀は圖のように、ほんへ…",
+            "link": "https://dl.ndl.go.jp/pid/1716435/1/6"
+          }
+        ]
+      }
+    ]
+  }
+}

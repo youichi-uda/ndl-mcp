@@ -1,0 +1,68 @@
+{
+  "tool": "get_record",
+  "arguments": {
+    "identifier": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002596122"
+  },
+  "result": {
+    "record": {
+      "itemno": "R100000002-I000002596122",
+      "ndlsearch_url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002596122",
+      "title": "江戸切絵図集",
+      "title_reading": "エド キリエズシュウ",
+      "creators": [
+        "市古, 夏生, 1947-",
+        "鈴木, 健一, 1960-"
+      ],
+      "creator_readings": [
+        "イチコ, ナツオ, 1947-",
+        "スズキ, ケンイチ, 1960-"
+      ],
+      "creator_statement": "市古夏生, 鈴木健一 編",
+      "publisher": "筑摩書房",
+      "publisher_place": "東京",
+      "date": "1997.4",
+      "year": "1997",
+      "extent": "407p ; 15cm",
+      "series": "ちくま学芸文庫. 新訂江戸名所図会 ; 別巻1",
+      "subjects": [
+        "江戸",
+        "東京都--古地図"
+      ],
+      "ndc": "291.1361",
+      "ndlc": "G67",
+      "material_types": [
+        "図書"
+      ],
+      "language": "jpn",
+      "isbn": "4-480-08337-5",
+      "ndl_bib_id": "000002596122",
+      "jpno": "98008807",
+      "digital_pids": [
+        "14324286"
+      ]
+    },
+    "availability": {
+      "class": "in_library",
+      "label_ja": "国立国会図書館内限定",
+      "label_en": "In-library only (NDL Tokyo / Kansai / International Library of Children's Literature)",
+      "content_returned_by_this_server": false
+    },
+    "how_to_access": {
+      "en": "Can only be viewed on terminals inside NDL (Tokyo Main Library, Kansai-kan, International Library of Children's Literature). Copies may be ordered within copyright limits. This server only gives the link.",
+      "ja": "国立国会図書館の館内（東京本館・関西館・国際子ども図書館）の端末でのみ閲覧できます。著作権法の範囲内で複写を申し込めます。このサーバーはリンクを返すだけです。"
+    },
+    "digital": [
+      {
+        "pid": "14324286",
+        "viewer": "https://dl.ndl.go.jp/pid/14324286",
+        "doi": "https://doi.org/10.11501/14324286",
+        "info_uri": "info:ndljp/pid/14324286",
+        "frame_link_template": "https://dl.ndl.go.jp/pid/14324286/1/{frame}"
+      }
+    ],
+    "attribution": {
+      "ja": "このサービスは、国立国会図書館サーチのAPIを用いています。",
+      "en": "This service uses the NDL Search API (国立国会図書館サーチ), National Diet Library, Japan."
+    }
+  }
+}

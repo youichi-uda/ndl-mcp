@@ -1,0 +1,59 @@
+{
+  "tool": "get_record",
+  "arguments": {
+    "identifier": "1682641"
+  },
+  "result": {
+    "record": {
+      "itemno": "R100000002-I000000695710",
+      "ndlsearch_url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000000695710",
+      "title": "青谷村誌",
+      "title_reading": "アオダニ ソンシ",
+      "creators": [
+        "小田, 定成"
+      ],
+      "creator_readings": [
+        "オダ, サダナリ"
+      ],
+      "creator_statement": "小田定成 編",
+      "publisher": "青谷村誌編輯部",
+      "publisher_place": "京都府綴喜郡青谷村",
+      "publisher_reading": "アオダニ ソンシ ヘンシュウブ",
+      "date": "昭和16",
+      "year": "1941",
+      "extent": "179p ; 19cm",
+      "material_types": [
+        "図書"
+      ],
+      "language": "jpn",
+      "ndl_bib_id": "000000695710",
+      "jpno": "46034759",
+      "digital_pids": [
+        "1682641"
+      ]
+    },
+    "availability": {
+      "class": "transmission",
+      "label_ja": "送信サービスで閲覧可能（図書館・個人向けデジタル化資料送信サービス）",
+      "label_en": "Transmission service only (registered individuals in Japan, or participating libraries)",
+      "content_returned_by_this_server": false
+    },
+    "how_to_access": {
+      "en": "Still under copyright (or status unconfirmed) and out of commerce. You can read it (1) at home through the Individual Digitised Materials Transmission Service — you need a full NDL user registration and must live in Japan — or (2) at a public or university library that takes part in the Library Transmission Service. The service terms forbid sending or uploading what you view, screenshots included. This server only gives the link; it never fetches the pages or their text.",
+      "ja": "著作権保護期間中などで入手困難な資料です。(1) 個人向けデジタル化資料送信サービス（日本国内居住の本登録利用者）で自宅から、または (2) 図書館向けデジタル化資料送信サービスの参加館で閲覧できます。利用規約により、閲覧した画像等を（スクリーンショットを含め）送信・アップロードすることは禁止されています。このサーバーはリンクを返すだけで、画像や本文を取得しません。"
+    },
+    "digital": [
+      {
+        "pid": "1682641",
+        "viewer": "https://dl.ndl.go.jp/pid/1682641",
+        "doi": "https://doi.org/10.11501/1682641",
+        "info_uri": "info:ndljp/pid/1682641",
+        "frame_link_template": "https://dl.ndl.go.jp/pid/1682641/1/{frame}"
+      }
+    ],
+    "attribution": {
+      "ja": "このサービスは、国立国会図書館サーチのAPIを用いています。",
+      "en": "This service uses the NDL Search API (国立国会図書館サーチ), National Diet Library, Japan."
+    }
+  }
+}

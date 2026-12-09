@@ -1,0 +1,19 @@
+{
+  "tool": "cite",
+  "arguments": {
+    "identifier": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002596122",
+    "style": "chicago",
+    "lang": "en",
+    "accessed": "2026-12-09"
+  },
+  "result": {
+    "citation": "Ichiko Natsuo and Suzuki Ken'ichi, eds. Edo kiriezushū 江戸切絵図集. Tokyo: 筑摩書房, 1997. National Diet Library Digital Collections. https://dl.ndl.go.jp/pid/14324286.",
+    "style": "chicago",
+    "lang": "en",
+    "attribution": {
+      "ja": "このサービスは、国立国会図書館サーチのAPIを用いています。",
+      "en": "This service uses the NDL Search API (国立国会図書館サーチ), National Diet Library, Japan."
+    },
+    "note": "Romanization is generated from NDL's kana reading; check particles and long vowels."
+  }
+}
