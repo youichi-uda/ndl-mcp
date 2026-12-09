@@ -72,7 +72,6 @@
       "ja": "このサービスは、国立国会図書館サーチのAPIを用いています。",
       "en": "This service uses the NDL Search API (国立国会図書館サーチ), National Diet Library, Japan."
     },
-    "kanji_tip": "For pre-war material also try the old kanji form: 江戸名所圖會 (or pass kanji_form='both').",
     "note": "NDL Search returns at most the first 500 hits. Narrow the search (title, era, subject) to see the rest."
   }
 }

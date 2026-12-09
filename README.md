@@ -26,7 +26,7 @@ It never fetches or returns the pages or text of transmission-service or in-libr
 | `search` | NDL Search (SRU). Keyword, title, creator, publisher, subject, NDC, `era` (`meiji`, `taisho`, `showa_prewar` …) or years, and an `availability` filter. |
 | `get_record` | Full record for an NDL Search URL / item number, a Digital Collections PID / URL / DOI, or an ISBN, with the resolved access class and links. |
 | `list_frames` | Frame list with a permanent link per frame. Image URLs only for public-domain items. Non-public items get a link template only. |
-| `fulltext_search` | Full-text search over NDL Lab's public-domain index, across all books or inside one book. Returns snippets with frame numbers. |
+| `fulltext_search` | Full-text search over NDL Lab's public-domain index, across all books or inside one book. Returns snippets, and for the top results (`locate_frames`, default 3) the matching frame numbers and links. |
 | `get_page_text` | OCR text of one frame, after checking with NDL's IIIF service that the item is internet-public and Public Domain. Refuses otherwise. |
 | `format_citation` | SIST 02 or Chicago, `ja` / `en`, optionally citing a frame. English uses Hepburn generated from NDL's kana reading. |
 | `explain_availability` | What each access class means, who can read it, what may be reused, and what this server returns. Offline. |
@@ -98,21 +98,27 @@ See [examples/](examples/README.md) for full transcripts recorded against the li
 
 ## Limitations (honest list)
 
+- **NDL is sometimes slow or busy.** In testing, single SRU requests occasionally took over 30 s or got
+  HTTP 429 even at a few requests per minute. The server waits and retries once, then reports a clear
+  error.
 - **The access class is per record, not per volume.** NDL Search gives the access class of a catalogue
   record. A multi-volume set can mix classes. `list_frames` and `get_page_text` check each PID against
   NDL's IIIF service before returning any image link or text, so this cannot leak restricted content.
   It can still mislabel a volume's link in `get_record`.
 - **`search` with `availability="any"` leaves many classes `unresolved`.** Merged catalogue records do not
-  carry the access field. `get_record` resolves it with up to three extra requests. Filtering by
-  `availability` is cheaper.
+  carry the access field. `get_record` resolves it with up to two extra requests, internet first and
+  then transmission. If neither matches, it concludes `in_library`, because NDL's in-library filter
+  timed out at 60 s in testing. Filtering `search` by `availability` is cheaper.
 - **At most 500 hits per query** (NDL Search limit). NDL's query language has no OR, so the server
   runs one query at a time.
 - **Full text covers only the NDL Lab index**: about 280,000 public-domain books and 80,000 classical
   works. It is experimental and may change or disappear without notice. NDL's own full-text search on
   dl.ndl.go.jp, which also covers transmission items, has no public API, and this server does not
   use undocumented endpoints.
-- **OCR has errors**, and pre-war text uses old character forms (國, 蠶 …). Search both forms, and check
-  quotes against the page image.
+- **OCR has errors** (see example 3). Check quotes against the page image. NDL Search and the Lab
+  index both treat old and new kanji forms (蠶/蚕, 國/国) as equal, so searching either form is enough.
+- **Full-text snippets for whole-index searches carry no frame number.** The server looks frames up
+  with one extra request per book, for the top `locate_frames` results only.
 - **Frame numbers count image frames (コマ), not printed page numbers.** For non-public items the server
   cannot know the frame count.
 - **The romanization in English citations is generated** from NDL's kana reading. It can be wrong for
@@ -129,7 +135,7 @@ See [examples/](examples/README.md) for full transcripts recorded against the li
 ```bash
 uv run pytest                      # offline: unit tests + recorded fixtures
 NDL_MCP_LIVE=1 uv run pytest -m live   # opt-in: a few real requests to NDL
-uv run python scripts/record_fixtures.py   # re-record fixtures (about 40 requests, spaced 3 s)
+uv run python scripts/record_fixtures.py   # re-record missing fixtures (spaced 3 s; delete files to refresh)
 ```
 
 ## Licence
@@ -199,11 +205,13 @@ claude mcp add ndl -- uv --directory /path/to/ndl-mcp run ndl-mcp
 
 ## 制限事項
 
+- **国立国会図書館のサーバーは混雑していることがあります。** 試験中、数十秒かかったり、低頻度でも 429 が返ったりしました。その場合、待ってから 1 回だけ再試行し、それでも失敗したら分かりやすいエラーを返します。
 - **公開範囲は書誌レコード単位の判定です。** 多巻ものでは、巻ごとに公開範囲が異なることがあります。画像リンクや本文を返す前には、PID ごとに IIIF で必ず確認するので、非公開の内容が漏れることはありません。ただし、`get_record` が返すリンクの公開範囲表示が、巻によっては実際と異なる場合があります。
-- **`search` を公開範囲の指定なしで使うと、公開範囲が `unresolved` の資料が多くなります。** 統合された書誌には公開範囲の項目がないためです。`get_record` は最大 3 回の追加リクエストで判定します。公開範囲を指定して検索するほうが効率的です。
+- **`search` を公開範囲の指定なしで使うと、公開範囲が `unresolved` の資料が多くなります。** 統合された書誌には公開範囲の項目がないためです。`get_record` は最大 2 回の追加リクエストで判定します（インターネット公開、送信の順に確認し、どちらでもなければ館内限定と判断します。館内限定の絞り込み検索は試験中に 60 秒でタイムアウトしたためです）。公開範囲を指定して検索するほうが効率的です。
 - **1 回の検索で取得できるのは 500 件までです**（NDLサーチの仕様）。また、検索式で OR は使えません。
 - **全文検索の対象は NDL ラボの索引だけです。** 保護期間満了の図書約 28 万点と古典籍約 8 万点で、実験的なサービスのため予告なく変更・終了する可能性があります。送信資料も対象にするデジタルコレクション本体の全文検索には公開 API がありません。このサーバーは非公開のエンドポイントを使いません。
-- **OCR には誤認識があります。** 戦前の資料は旧字体（國、蠶 など）なので、新旧両方の字体で検索し、引用する前に画像で確認してください。
+- **OCR には誤認識があります。** 引用する前に画像で確認してください。NDLサーチもラボの索引も旧字体と新字体（蠶/蚕、國/国）を同一視するので、どちらの字体で検索しても結果は同じです。
+- **全体を対象にした全文検索の抜粋には、コマ番号が付きません。** 上位の資料（`locate_frames`、既定は 3 件）に限り、1 冊につき 1 回の追加リクエストで該当するコマを調べます。
 - **コマ番号は画像の通し番号で、印刷されたページ番号とは異なります。** 非公開資料は総コマ数を取得できません。
 - **英語の引用文のローマ字はヨミからの自動変換です。** 助詞（は、へ）や長音を誤ることがあります。出版者にヨミがない場合は漢字のまま出力します。
 - 国立国会図書館とは無関係の非公式ツールです。

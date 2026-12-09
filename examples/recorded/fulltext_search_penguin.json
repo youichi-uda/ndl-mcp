@@ -12,7 +12,7 @@
       "en": "This service uses the NDL Search API (国立国会図書館サーチ), National Diet Library, Japan.",
       "full_text": "Full text: NDL Lab 次世代デジタルライブラリー (experimental), Public Domain Mark. OCR may contain errors; check the page image."
     },
-    "tip": "OCR of pre-war books uses old character forms (e.g. 蠶 for 蚕, 國 for 国). Try both.",
+    "tip": "OCR text contains recognition errors. Short keywords find more; check quotes against the page image.",
     "total": 671,
     "start": 0,
     "results": [
