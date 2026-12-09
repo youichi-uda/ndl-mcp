@@ -34,7 +34,8 @@ DEFAULT_TTL = 7 * 24 * 3600  # bibliographic data changes slowly
 DEFAULT_TIMEOUT = 60.0
 RETRY_STATUSES = {429, 502, 503, 504}
 MAX_RETRIES = 4
-BACKOFF_BASE = 4.0  # 4, 8, 16, 32 s
+BACKOFF_BASE = 5.0  # 5, 10, 20, 40 s
+MAX_PENALTY = 12.0  # extra seconds between requests after repeated 429s
 
 
 class NDLError(Exception):
@@ -103,6 +104,7 @@ class PoliteClient:
         self._sleep = sleep
         self.backoff_base = backoff_base
         self.max_retries = max_retries
+        self._penalty = 0.0  # extra spacing after HTTP 429, decays on success
         self.request_count = 0  # network requests actually sent (for tests / diagnostics)
 
     # -- cache -------------------------------------------------------------
@@ -190,7 +192,7 @@ class PoliteClient:
             client = await self._get_client()
             attempt = 0
             while True:
-                wait = self.min_interval - (time.monotonic() - self._last_request_end)
+                wait = self.min_interval + self._penalty - (time.monotonic() - self._last_request_end)
                 if wait > 0:
                     await self._sleep(wait)
                 try:
@@ -208,6 +210,12 @@ class PoliteClient:
                 finally:
                     self._last_request_end = time.monotonic()
 
+                if r.status_code == 429:
+                    # NDL's concurrency limit is shared by all its users. Slow down for the following
+                    # requests too, not just this retry; recover gradually after successes.
+                    self._penalty = min(max(self._penalty * 2, 2.0), MAX_PENALTY)
+                elif r.status_code == 200 and self._penalty:
+                    self._penalty = self._penalty / 2 if self._penalty > 1.0 else 0.0
                 if r.status_code in RETRY_STATUSES and attempt < self.max_retries:
                     attempt += 1
                     delay = self._retry_delay(r, attempt)

@@ -259,3 +259,16 @@ def test_client_disk_cache(tmp_path):
 def test_real_network_floor_is_one_second(monkeypatch):
     monkeypatch.setenv("NDL_MCP_MIN_INTERVAL", "0.1")
     assert PoliteClient(cache_dir=None).min_interval == 1.0
+
+
+def test_client_slows_down_after_429_and_recovers():
+    t = CountingTransport([429, 200, 200, 200, 200, 200])
+    c, sleeps = _client(t, backoff_base=1.0)
+    run(c.get("https://example.test/p1"))  # 429 then 200
+    assert c._penalty > 0
+    sleeps.clear()
+    run(c.get("https://example.test/p2"))
+    assert sleeps and sleeps[0] > c.min_interval  # spacing includes the penalty
+    for i in range(3, 7):
+        run(c.get(f"https://example.test/p{i}"))
+    assert c._penalty == 0.0

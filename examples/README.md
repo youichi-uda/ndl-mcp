@@ -25,6 +25,11 @@ query: title="養蚕" AND from="1868" AND until="1912" AND dpid=ARinternet   tot
 > **Assistant:** 明治期の養蚕書は、インターネット公開のものだけで 459 件見つかりました。上位 5 件は次のとおりで、どれもログインなしで読めます。たとえば『五百川館養蚕日誌』（遠藤金三郎、明治42年）は https://dl.ndl.go.jp/pid/840360 で読めます。…
 > （このサービスは、国立国会図書館サーチのAPIを用いています。）
 
+Asking by subject instead, `search(subject="養蚕", era="meiji", digital_only=True)`, would find nothing:
+NDL's digitised pre-war books carry no subject headings. The server notices the empty result, searches
+the term in titles instead, and reports this in a `fallback` field (523 hits). See
+[`search_subject_digital_fallback.json`](recorded/search_subject_digital_fallback.json).
+
 A keyword search (`keyword="養蚕"`) also matches tables of contents. It finds 1,841 items, many of
 them prefectural statistics with a sericulture chapter. See
 [`search_meiji_sericulture_internet.json`](recorded/search_meiji_sericulture_internet.json).

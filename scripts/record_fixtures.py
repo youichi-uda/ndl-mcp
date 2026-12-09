@@ -28,6 +28,7 @@ OUT = ROOT / "examples" / "recorded"
 SCENARIOS = [
     ("search_meiji_sericulture_internet", "search", dict(keyword="養蚕", era="meiji", availability="internet", limit=4)),
     ("search_meiji_sericulture_title", "search", dict(title="養蚕", era="meiji", availability="internet", limit=5)),
+    ("search_subject_digital_fallback", "search", dict(subject="養蚕", era="meiji", digital_only=True, limit=5)),
     ("search_edo_meisho_zue", "search", dict(title="江戸名所図会", limit=3)),
     ("search_village_history_transmission", "search", dict(title="村誌", era="showa_prewar", availability="transmission", limit=3)),
     ("get_record_pid_public_domain", "get_record", dict(identifier="1311050")),

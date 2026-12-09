@@ -20,6 +20,7 @@ from .citation import format_citation, full_title
 from .http import NDLError, PoliteClient
 from .links import IIIF_MANIFEST, frame_link, item_links, parse_itemno, parse_pid
 from .sru import SRU_URL, Record, build_cql, era_range, parse_response, sru_params
+from .sru import _quote as _quote_value
 
 ATTRIBUTION = {
     "ja": "このサービスは、国立国会図書館サーチのAPIを用いています。",
@@ -114,6 +115,31 @@ class NDLService:
         )
         resp = await self.client.get(SRU_URL, sru_params(cql, start, limit))
         result = parse_response(resp.text)
+        fallback = None
+        if result.total == 0 and subject and (digital_only or access):
+            # Subject headings in NDL Search come almost only from catalogue records (NDL's and other
+            # libraries'), which are not the records that carry the Digital Collections copy: NDL's
+            # digitised pre-war books have no subject headings. So `subject AND dpid=…` is often empty
+            # (e.g. 養蚕 + Meiji: 489 subject hits, none digitised). Retry in titles, then in all fields.
+            subject_clause = f"subject={_quote_value(subject)}"
+            for index, how in (("title", "in titles"), ("anywhere", "in all fields (title, contents, notes)")):
+                retry_cql = cql.replace(subject_clause, f"{index}={_quote_value(subject)}", 1)
+                if retry_cql == cql:
+                    break
+                resp = await self.client.get(SRU_URL, sru_params(retry_cql, start, limit))
+                retry = parse_response(resp.text)
+                fallback = {
+                    "reason": (
+                        "No digitised record matched the subject heading: NDL's digitised items (especially "
+                        f"pre-war ones) usually carry no subject headings. Searched the term {how} instead."
+                        + (" Results can include works that only mention it." if index == "anywhere" else "")
+                    ),
+                    "original_query": cql,
+                    "original_total": 0,
+                }
+                if retry.total > 0 or index == "anywhere":
+                    cql, result = retry_cql, retry
+                    break
         total = result.total
         merged = [_summary(r, _classify(r, access)) for r in result.records]
         out = {
@@ -125,6 +151,8 @@ class NDLService:
             "records": merged,
             "attribution": ATTRIBUTION,
         }
+        if fallback:
+            out["fallback"] = fallback
         if total > 500:
             out["note"] = "NDL Search returns at most the first 500 hits. Narrow the search (title, era, subject) to see the rest."
         if any(r["availability"] == av.UNRESOLVED for r in merged):

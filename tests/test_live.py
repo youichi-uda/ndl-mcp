@@ -45,3 +45,17 @@ def test_live_end_to_end():
             await svc.client.aclose()
 
     asyncio.run(go())
+
+
+def test_live_subject_with_digital_filter():
+    async def go():
+        svc = _svc()
+        try:
+            out = await svc.search(subject="養蚕", era="meiji", digital_only=True, limit=3)
+            assert out["total"] > 0 and out["records"]
+            assert "fallback" in out  # NDL's digitised records carry no subject headings
+            assert all(r.get("digital") for r in out["records"])
+        finally:
+            await svc.client.aclose()
+
+    asyncio.run(go())

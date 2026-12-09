@@ -98,9 +98,16 @@ See [examples/](examples/README.md) for full transcripts recorded against the li
 
 ## Limitations (honest list)
 
-- **NDL is sometimes slow or busy.** In testing, single SRU requests occasionally took over 30 s or got
-  HTTP 429 even at a few requests per minute. The server waits and retries once, then reports a clear
-  error.
+- **NDL is sometimes slow or busy.** NDL's concurrency limit is shared by all its users, so HTTP 429
+  can come back even at the default spacing (two 429s in a nine-call session in our testing). On a 429
+  the server retries after 5, 10, 20 and 40 s and adds up to 12 s of extra spacing to the following
+  requests, which wears off after successful requests. Slow answers (over 60 s) are retried once. If NDL
+  is still busy you get a clear error. Wait a minute and try again.
+- **Subject headings rarely reach digitised items.** In NDL Search, subject headings come from catalogue
+  records, mostly other libraries', and NDL's digitised pre-war books carry none. `subject` combined
+  with `digital_only` or `availability` therefore often finds nothing: for 養蚕 in the Meiji era, 489
+  subject hits, none of them digitised. When that happens, the server searches the term in titles,
+  then in all fields, and says so in a `fallback` field.
 - **The access class is per record, not per volume.** NDL Search gives the access class of a catalogue
   record. A multi-volume set can mix classes. `list_frames` and `get_page_text` check each PID against
   NDL's IIIF service before returning any image link or text, so this cannot leak restricted content.
@@ -205,7 +212,12 @@ claude mcp add ndl -- uv --directory /path/to/ndl-mcp run ndl-mcp
 
 ## 制限事項
 
-- **国立国会図書館のサーバーは混雑していることがあります。** 試験中、数十秒かかったり、低頻度でも 429 が返ったりしました。その場合、待ってから 1 回だけ再試行し、それでも失敗したら分かりやすいエラーを返します。
+- **国立国会図書館のサーバーは混雑していることがあります。** 同時アクセスの上限は全利用者で共有されているため、既定の間隔でも 429 が返ることがあります（試験では 9 回の呼び出しで 2 回）。
+  - 429 が返ったら、5・10・20・40 秒待って再試行します。
+  - あわせて、後続のリクエストの間隔を最大 12 秒まで広げ、成功が続くと元の間隔に戻します。
+  - 60 秒以上応答がないときは、1 回だけ再試行します。
+  - それでも混雑している場合は、分かりやすいエラーを返します。少し待ってから再度お試しください。
+- **件名はデジタル化資料にほとんど付いていません。** NDLサーチの件名は主に他館の書誌に由来し、戦前のデジタル化資料には付いていません。このため `subject` を `digital_only` や `availability` と組み合わせると、0 件になることがよくあります。たとえば明治期の「養蚕」は件名一致が 489 件ありますが、デジタル化資料は 1 件もありません。その場合はタイトル、次に全項目で同じ語を検索し直し、そのことを `fallback` 欄に示します。
 - **公開範囲は書誌レコード単位の判定です。** 多巻ものでは、巻ごとに公開範囲が異なることがあります。画像リンクや本文を返す前には、PID ごとに IIIF で必ず確認するので、非公開の内容が漏れることはありません。ただし、`get_record` が返すリンクの公開範囲表示が、巻によっては実際と異なる場合があります。
 - **`search` を公開範囲の指定なしで使うと、公開範囲が `unresolved` の資料が多くなります。** 統合された書誌には公開範囲の項目がないためです。`get_record` は最大 2 回の追加リクエストで判定します（インターネット公開、送信の順に確認し、どちらでもなければ館内限定と判断します。館内限定の絞り込み検索は試験中に 60 秒でタイムアウトしたためです）。公開範囲を指定して検索するほうが効率的です。
 - **1 回の検索で取得できるのは 500 件までです**（NDLサーチの仕様）。また、検索式で OR は使えません。

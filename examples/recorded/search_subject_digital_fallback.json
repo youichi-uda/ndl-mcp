@@ -1,0 +1,172 @@
+{
+  "tool": "search",
+  "arguments": {
+    "subject": "養蚕",
+    "era": "meiji",
+    "digital_only": true,
+    "limit": 5
+  },
+  "result": {
+    "query": "title=\"養蚕\" AND from=\"1868\" AND until=\"1912\" AND dpid=ndl-dl",
+    "total": 523,
+    "returned": 5,
+    "start": 1,
+    "next_start": 6,
+    "records": [
+      {
+        "title": "五百川館養蚕日誌",
+        "creators": [
+          "遠藤, 金三郎"
+        ],
+        "date": "明42.7",
+        "year": "1909",
+        "publisher": "五百川館",
+        "material_types": [
+          "図書",
+          "マイクロ資料"
+        ],
+        "availability": "unresolved",
+        "availability_label": "Digitised copy exists; access class not yet checked (call get_record)",
+        "ndlsearch_url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000000479237",
+        "itemno": "R100000002-I000000479237",
+        "digital": [
+          {
+            "pid": "840360",
+            "viewer": "https://dl.ndl.go.jp/pid/840360",
+            "doi": "https://doi.org/10.11501/840360",
+            "info_uri": "info:ndljp/pid/840360"
+          }
+        ],
+        "identifiers": {
+          "ndl_bib_id": "000000479237",
+          "jpno": "40061807"
+        }
+      },
+      {
+        "title": "奥羽実業大家養蚕秘訣問答",
+        "creators": [
+          "木村, 知治"
+        ],
+        "date": "明21.2",
+        "year": "1888",
+        "publisher": "中近堂",
+        "material_types": [
+          "図書",
+          "マイクロ資料"
+        ],
+        "availability": "unresolved",
+        "availability_label": "Digitised copy exists; access class not yet checked (call get_record)",
+        "ndlsearch_url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000000479253",
+        "itemno": "R100000002-I000000479253",
+        "digital": [
+          {
+            "pid": "840375",
+            "viewer": "https://dl.ndl.go.jp/pid/840375",
+            "doi": "https://doi.org/10.11501/840375",
+            "info_uri": "info:ndljp/pid/840375"
+          }
+        ],
+        "identifiers": {
+          "ndl_bib_id": "000000479253",
+          "jpno": "40061823"
+        }
+      },
+      {
+        "title": "欧洲聯合養蚕会議之顛末",
+        "creators": [
+          "Maillot, Eugène, 1881-1849",
+          "今西, 直次郎, -1937"
+        ],
+        "date": "明22.2",
+        "year": "1889",
+        "publisher": "福井正宝堂",
+        "material_types": [
+          "図書",
+          "マイクロ資料"
+        ],
+        "availability": "unresolved",
+        "availability_label": "Digitised copy exists; access class not yet checked (call get_record)",
+        "ndlsearch_url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000000479255",
+        "itemno": "R100000002-I000000479255",
+        "digital": [
+          {
+            "pid": "840377",
+            "viewer": "https://dl.ndl.go.jp/pid/840377",
+            "doi": "https://doi.org/10.11501/840377",
+            "info_uri": "info:ndljp/pid/840377"
+          }
+        ],
+        "identifiers": {
+          "ndl_bib_id": "000000479255",
+          "jpno": "40061825"
+        }
+      },
+      {
+        "title": "大村養蚕法",
+        "creators": [
+          "大村, 惣一郎"
+        ],
+        "date": "明30.4",
+        "year": "1897",
+        "publisher": "大村惣一郎",
+        "material_types": [
+          "図書",
+          "マイクロ資料"
+        ],
+        "availability": "unresolved",
+        "availability_label": "Digitised copy exists; access class not yet checked (call get_record)",
+        "ndlsearch_url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000000479258",
+        "itemno": "R100000002-I000000479258",
+        "digital": [
+          {
+            "pid": "840380",
+            "viewer": "https://dl.ndl.go.jp/pid/840380",
+            "doi": "https://doi.org/10.11501/840380",
+            "info_uri": "info:ndljp/pid/840380"
+          }
+        ],
+        "identifiers": {
+          "ndl_bib_id": "000000479258",
+          "jpno": "40061828"
+        }
+      },
+      {
+        "title": "教草",
+        "date": "1872-1874",
+        "year": "1872",
+        "publisher": "博覧会事務局",
+        "material_types": [
+          "図書",
+          "マイクロ資料"
+        ],
+        "availability": "unresolved",
+        "availability_label": "Digitised copy exists; access class not yet checked (call get_record)",
+        "ndlsearch_url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000010597357",
+        "itemno": "R100000002-I000010597357",
+        "digital": [
+          {
+            "pid": "13588152",
+            "viewer": "https://dl.ndl.go.jp/pid/13588152",
+            "doi": "https://doi.org/10.11501/13588152",
+            "info_uri": "info:ndljp/pid/13588152"
+          }
+        ],
+        "identifiers": {
+          "ndl_bib_id": "000010597357",
+          "jpno": "21704655"
+        }
+      }
+    ],
+    "attribution": {
+      "ja": "このサービスは、国立国会図書館サーチのAPIを用いています。",
+      "en": "This service uses the NDL Search API (国立国会図書館サーチ), National Diet Library, Japan."
+    },
+    "fallback": {
+      "reason": "No digitised record matched the subject heading: NDL's digitised items (especially pre-war ones) usually carry no subject headings. Searched the term in titles instead.",
+      "original_query": "subject=\"養蚕\" AND from=\"1868\" AND until=\"1912\" AND dpid=ndl-dl",
+      "original_total": 0
+    },
+    "note": "NDL Search returns at most the first 500 hits. Narrow the search (title, era, subject) to see the rest.",
+    "availability_note": "Records marked 'unresolved' have a digitised copy whose access class was not checked. Call get_record, or search again with availability='internet' / 'transmission' / 'in_library'."
+  }
+}

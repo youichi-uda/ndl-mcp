@@ -178,3 +178,63 @@ def test_explain_availability_all():
     out = NDLService.explain_availability()
     assert set(out["classes"]) == {"internet", "transmission", "in_library", "not_digitised"}
     assert "520,000" in out["news"]
+
+
+# -- subject + digital filter fallback --------------------------------------------------
+def test_subject_with_digital_filter_falls_back_to_title():
+    out, requested = call("search", subject="養蚕", era="meiji", digital_only=True, limit=5)
+    assert out["fallback"]["original_query"] == 'subject="養蚕" AND from="1868" AND until="1912" AND dpid=ndl-dl'
+    assert out["query"] == 'title="養蚕" AND from="1868" AND until="1912" AND dpid=ndl-dl'
+    assert out["total"] > 100 and all("養蚕" in r["title"] for r in out["records"][:4])
+    assert all(r.get("digital") for r in out["records"])
+    assert "subject headings" in out["fallback"]["reason"]
+    assert len(requested) == 2
+
+
+def test_subject_fallback_goes_to_anywhere_when_title_is_empty():
+    import httpx
+
+    from ndl_mcp.http import PoliteClient
+    from ndl_mcp.service import NDLService
+
+    empty = """<searchRetrieveResponse xmlns="http://www.loc.gov/zing/srw/"><diagnostics>
+      <diagnostic xmlns="http://www.loc.gov/zing/srw/diagnostic/"><message>Record does not exist</message>
+      </diagnostic></diagnostics></searchRetrieveResponse>"""
+    some = """<searchRetrieveResponse xmlns="http://www.loc.gov/zing/srw/"><numberOfRecords>7</numberOfRecords>
+      <records/></searchRetrieveResponse>"""
+    queries = []
+
+    def handler(request):
+        q = request.url.params["query"]
+        queries.append(q)
+        return httpx.Response(200, text=some if q.startswith("anywhere=") else empty)
+
+    async def nosleep(_):
+        pass
+
+    svc = NDLService(PoliteClient(min_interval=0, cache_dir=None, transport=httpx.MockTransport(handler), sleep=nosleep))
+    out = asyncio.run(svc.search(subject="桑園", availability="internet"))
+    assert [q.split("=")[0] for q in queries] == ["subject", "title", "anywhere"]
+    assert out["total"] == 7 and "only mention it" in out["fallback"]["reason"]
+
+
+def test_subject_without_digital_filter_has_no_fallback():
+    import httpx
+
+    from ndl_mcp.http import PoliteClient
+    from ndl_mcp.service import NDLService
+
+    empty = """<searchRetrieveResponse xmlns="http://www.loc.gov/zing/srw/"><numberOfRecords>0</numberOfRecords>
+      <records/></searchRetrieveResponse>"""
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        return httpx.Response(200, text=empty)
+
+    async def nosleep(_):
+        pass
+
+    svc = NDLService(PoliteClient(min_interval=0, cache_dir=None, transport=httpx.MockTransport(handler), sleep=nosleep))
+    out = asyncio.run(svc.search(subject="桑園"))
+    assert len(calls) == 1 and "fallback" not in out
