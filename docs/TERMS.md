@@ -131,4 +131,17 @@ Sources:
 4. Open question that only NDL can answer through the form: whether selling a locally run client counts as
    for-profit use, when each end user's machine makes the calls. NDL's revenue test suggests it does.
 
-Under the brief for this repo, point 2 is a stop condition. No application has been filed from here.
+## 4. Decision (2026-12-09)
+
+Point 2 stopped development until the owner decided. The decision is to release this as **free,
+open-source software (MIT)**. Each user runs it locally for their own non-commercial use. The README
+tells commercial users to apply to NDL themselves and gives the form URL. No application has been
+filed from here.
+
+Consequences built into the code:
+
+- one request at a time, at least 1 s apart (1.5 s by default), back-off on HTTP 429, 7-day cache;
+- the NDL Search API credit line in every result that uses NDL data;
+- OCR text and IIIF image URLs only for internet-public items marked Public Domain (checked per PID
+  against the IIIF manifest). Transmission-service and in-library items get links only;
+- no undocumented endpoints (dl.ndl.go.jp internal JSON, NDL Lab paths disallowed by robots.txt).

@@ -82,7 +82,7 @@ The full findings, with sources, are in [docs/TERMS.md](docs/TERMS.md). In short
   <https://form2.ndl.go.jp/form/pub/ndl07/api>. This project has not applied on your behalf, and the
   MIT licence of the code does not change NDL's terms for the data.
 - **Attribution.** Anything you publish using these results should state that it uses the NDL Search
-  API: 「このサービスは、国立国会図書館サーチのAPIを用いています。」 Every tool result carries this line.
+  API: 「このサービスは、国立国会図書館サーチのAPIを用いています。」 Every tool result that uses NDL data carries this line.
   For public-domain images or text, also name the source: 「出典：国立国会図書館デジタルコレクション」.
 - **Transmission-service items** (個人向けデジタル化資料送信サービス) stay under copyright. The service
   terms forbid sending or uploading what you view, screenshots included. Read them in the NDL viewer;
@@ -194,7 +194,7 @@ claude mcp add ndl -- uv --directory /path/to/ndl-mcp run ndl-mcp
   - NDL ラボ API: 営利目的かつ継続的に利用する場合
 
   申請フォームは <https://form2.ndl.go.jp/form/pub/ndl07/api> です。本プロジェクトは利用者に代わって申請していません。また、コードの MIT ライセンスは、データの利用条件を変えるものではありません。
-- **クレジット表記**: 結果を公開する場合は、「このサービスは、国立国会図書館サーチのAPIを用いています。」と明記してください。各ツールの結果にもこの一文を含めています。保護期間満了の画像やテキストを使う場合は、「出典：国立国会図書館デジタルコレクション」も記載してください。
+- **クレジット表記**: 結果を公開する場合は、「このサービスは、国立国会図書館サーチのAPIを用いています。」と明記してください。国立国会図書館のデータを使う各ツールの結果にも、この一文を含めています。保護期間満了の画像やテキストを使う場合は、「出典：国立国会図書館デジタルコレクション」も記載してください。
 - **送信サービス資料**（個人向けデジタル化資料送信サービス）は著作権保護期間中の資料です。利用規約により、閲覧した画像等をスクリーンショットを含めて送信・アップロードすることは禁止されています。ビューアで読み、AI チャットには貼り付けないでください。
 - **サーバーへの負荷**: 国立国会図書館は同時リクエスト数を制限しています（具体的な数値は非公開）。このサーバーは次のように動きます。この制限は外さないでください。
   - リクエストは 1 件ずつ、1 秒以上の間隔を空けて送ります。
