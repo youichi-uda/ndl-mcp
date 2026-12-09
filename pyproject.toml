@@ -1,0 +1,37 @@
+[project]
+name = "ndl-mcp"
+version = "0.1.0"
+description = "MCP server that searches the National Diet Library of Japan (NDL Search, Digital Collections, NDL Lab full text) and returns records, access class and permanent links."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "abyo software" }]
+keywords = ["mcp", "ndl", "national diet library", "japan", "library", "bibliography", "iiif", "国立国会図書館"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Science/Research",
+  "Natural Language :: Japanese",
+  "Natural Language :: English",
+]
+dependencies = [
+  "mcp>=1.6",
+  "httpx>=0.27",
+]
+
+[project.scripts]
+ndl-mcp = "ndl_mcp.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ndl_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: hits the real NDL APIs (opt-in: set NDL_MCP_LIVE=1)"]
